@@ -1,0 +1,138 @@
+/* =============================================================
+   DESIGN TOKENS — Light / Dark
+   Enterprise-grade CSS custom properties.
+   ============================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Light mode (default) ───────────────────────────────────── */
+:root,
+[data-theme='light'] {
+  --bg-primary:      #f4f6f9;
+  --bg-secondary:    #ffffff;
+  --bg-tertiary:     #eef1f5;
+  --bg-hover:        #e8ecf2;
+
+  --text-primary:    #1a2332;
+  --text-secondary:  #4a5568;
+  --text-tertiary:   #8596aa;
+
+  --accent-primary:        #0072ce;
+  --accent-primary-hover:  #005fa3;
+  --accent-secondary:      #e8f2ff;
+
+  --color-success:    #0f7b3c;
+  --color-success-bg: #edf7f1;
+  --color-warning:    #c87700;
+  --color-warning-bg: #fef8ec;
+  --color-danger:     #c0392b;
+  --color-danger-bg:  #fdf1f0;
+  --color-info:       #0072ce;
+  --color-info-bg:    #e8f2ff;
+  --color-neutral:    #6b7a8d;
+  --color-neutral-bg: #f0f2f5;
+
+  --border-color:  rgba(0, 0, 0, 0.09);
+  --shadow-sm:     0 1px 3px rgba(0,0,0,0.07), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:     0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+
+  /* KPI Card */
+  --kpi-card-bg:           #ffffff;
+  --kpi-card-border:       rgba(0,0,0,0.07);
+  --kpi-card-accent:       var(--accent-primary);
+  --kpi-value-color:       #1a2332;
+  --kpi-label-color:       #8596aa;
+  --kpi-unit-color:        #4a5568;
+
+  /* Chart card */
+  --chart-card-bg:         #ffffff;
+  --chart-title-color:     #1a2332;
+}
+
+/* ── Dark mode ──────────────────────────────────────────────── */
+[data-theme='dark'] {
+  --bg-primary:      #0d1117;
+  --bg-secondary:    #161b22;
+  --bg-tertiary:     #1c2128;
+  --bg-hover:        #21262d;
+
+  --text-primary:    #e6edf3;
+  --text-secondary:  #8b949e;
+  --text-tertiary:   #6e7681;
+
+  --accent-primary:        #58a6ff;
+  --accent-primary-hover:  #79b8ff;
+  --accent-secondary:      #1c2d40;
+
+  --color-success:    #3fb950;
+  --color-success-bg: #0d2117;
+  --color-warning:    #e3b341;
+  --color-warning-bg: #2a1f05;
+  --color-danger:     #f85149;
+  --color-danger-bg:  #2c0b0b;
+  --color-info:       #58a6ff;
+  --color-info-bg:    #0d1f35;
+  --color-neutral:    #6e7681;
+  --color-neutral-bg: #1c2128;
+
+  --border-color:  rgba(240,246,252,0.1);
+  --shadow-sm:     0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md:     0 4px 12px rgba(0,0,0,0.5);
+
+  --card-bg: #161b22;
+  --input-bg: #1c2128;
+
+  --kpi-card-bg:     #161b22;
+  --kpi-card-border: rgba(240,246,252,0.08);
+  --kpi-card-accent: var(--accent-primary);
+  --kpi-value-color: #e6edf3;
+  --kpi-label-color: #6e7681;
+  --kpi-unit-color:  #8b949e;
+
+  --chart-card-bg:      #161b22;
+  --chart-title-color:  #e6edf3;
+}
+
+/* ── KPI card classes ───────────────────────────────────────── */
+.kpi-card {
+  background: var(--kpi-card-bg);
+  border: 1px solid var(--kpi-card-border);
+  border-left: 3px solid var(--kpi-card-accent);
+  border-radius: 6px;
+  padding: 12px 14px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-label  { font-size: 12.5px; font-weight: 600; color: var(--kpi-label-color); text-transform: uppercase; letter-spacing: 0.07em; }
+.kpi-value  { font-size: 27.5px; font-weight: 700; color: var(--kpi-value-color); line-height: 1.1; }
+.kpi-unit   { font-size: 14px; font-weight: 500; color: var(--kpi-unit-color); }
+.kpi-hint   { font-size: 14px; color: var(--text-tertiary); }
+.kpi-icon   { font-size: 20px; opacity: 0.7; }
+
+.kpi-grid   { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-tertiary) 25%, var(--bg-hover) 50%, var(--bg-tertiary) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.4s infinite;
+  border-radius: 4px;
+}
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Scrollbar */
+* { box-sizing: border-box; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
